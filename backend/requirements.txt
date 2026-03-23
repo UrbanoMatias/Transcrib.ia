@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+openai-whisper
+moviepy
+python-multipart
+torch
+torchaudio
+google-genai
+python-dotenv
