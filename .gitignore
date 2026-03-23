@@ -15,6 +15,18 @@ env/
 .env
 *.pth
 
+# Development screenshots / utilities
+images/
+utils/
+
+# Whisper model cache
+~/.cache/whisper/
+.venv/
+venv/
+env/
+.env
+*.pth
+
 # Whisper model cache
 ~/.cache/whisper/
 
