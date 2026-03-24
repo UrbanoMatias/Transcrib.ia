@@ -1,0 +1,11 @@
+src/App.tsx(40,42): error TS6133: 'isMarkdown' is declared but its value is never read.
+src/App.tsx(50,28): error TS6133: 'content' is declared but its value is never read.
+src/features/transcription/ResultView.tsx(96,45): error TS2322: Type 'RefObject<HTMLElement>' is not assignable to type 'Ref<HTMLDivElement>'.
+  Type 'RefObject<HTMLElement>' is not assignable to type 'RefObject<HTMLDivElement>'.
+    Property 'align' is missing in type 'HTMLElement' but required in type 'HTMLDivElement'.
+src/utils/pdfExport.ts(34,18): error TS2345: Argument of type '{ margin: number[]; filename: string; image: { type: string; quality: number; }; html2canvas: { scale: number; useCORS: boolean; letterRendering: boolean; }; jsPDF: { unit: string; format: string; orientation: string; }; }' is not assignable to parameter of type 'Html2PdfOptions'.
+  Types of property 'margin' are incompatible.
+    Type 'number[]' is not assignable to type 'number | [number, number] | [number, number, number, number]'.
+      Type 'number[]' is not assignable to type '[number, number] | [number, number, number, number]'.
+        Type 'number[]' is not assignable to type '[number, number, number, number]'.
+          Target requires 4 element(s) but source may have fewer.

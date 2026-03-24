@@ -1,16 +1,49 @@
-# React + Vite
+# Frontend App - Transcrib.ia
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The frontend client of `Transcrib.ia` is a robust Single Page Application (SPA) built with **React**, **TypeScript**, and **Vite**. It provides a "Premium UI" mimicking macOS/Glassmorphism principles while acting as a seamless intermediary to the local AI backend.
 
-Currently, two official plugins are available:
+## 🗂️ Project Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The frontend enforces strict separation of Atomic Components, business Hooks, and Global Styles.
 
-## React Compiler
+```text
+frontend/
+├── src/
+│   ├── components/ui/       # Extracted atomic UI components (Modal, Button).
+│   ├── features/            # Feature-specific bounded contexts:
+│   │   ├── transcription/   # Upload zones, Result panels, Header menus.
+│   │   └── settings/        # API key management and custom configurations.
+│   ├── hooks/               # Custom React patterns (Separation of Logic from View):
+│   │   ├── usePersistence.ts# Atomic saving of results into LocalStorage.
+│   │   ├── useTranscription.ts # Orchestration of File Uploads & Provider settings.
+│   ├── types/               # Global TypeScript Interfaces (Settings, Payload, Model).
+│   ├── utils/               # Agnostic tools: HTML2PDF rendering and Text Stripping.
+│   ├── App.tsx              # Application Root & Framer Motion routing orchestrator.
+│   ├── index.css            # Global Theme Variables, Transitions, CSS Grid layout.
+│   └── main.tsx             # DOM mount point.
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Required Setup
 
-## Expanding the ESLint configuration
+Inside the `frontend/` directory, simply install the Node dependencies:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+```
+
+## 🚀 Running the Client Wrapper
+
+Vite provides extremely fast Hot-Module Replacement (HMR). To boot the development client:
+
+```bash
+npm run dev
+```
+The interface is typically served at `http://localhost:5173`. Make sure the python Backend server is running simultaneously to perform actual processing.
+
+## 🛡️ Best Practices & UI Logic
+
+- **Typing Strictness:** Everything flowing through `unknown` `try/catch` and event DOM listeners is strictly typed via the `src/types/index.ts` declarations.
+- **Provider Settings:** In `SettingsModal`, users can input custom LLM capabilities (`Anthropic`, `OpenAI`, `Google`). The frontend enforces validation locally with `SweetAlert2` before uploading the file.
+- **Persistence First:** Results are written continuously into `window.localStorage` allowing safe page reloads without losing transcriptions. 
+- **Graceful Rendering:** Unmount animations are fully coordinated via `framer-motion`'s `<AnimatePresence mode="wait">`. Ensure styling doesn't interrupt `.css` unmount layouts.
+

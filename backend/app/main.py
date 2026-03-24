@@ -3,7 +3,21 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import transcription
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="TranscribirAI API", version="2.0.0")
+    """
+    Application factory pattern for FastAPI.
+    Registers middleware, routers, and static endpoints.
+    """
+    app = FastAPI(
+        title="Transcrib.ia API",
+        version="1.0.0",
+        contact={
+            "name": "Matias Urbano",
+            "email": "urbanomatias007@gmail.com",
+        },
+        license_info={
+            "name": "MIT",
+        },
+    )
 
     # Allow CORS for local development
     app.add_middleware(
@@ -19,6 +33,7 @@ def create_app() -> FastAPI:
 
     @app.get("/health")
     async def health_check():
+        """Health check endpoint for Docker/Kubernetes probes."""
         return {"status": "ok"}
 
     return app
@@ -27,5 +42,6 @@ app = create_app()
 
 if __name__ == "__main__":
     import uvicorn
-    # En local corremos directamente app.main:app
+    # In local development, run app directly
     uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
+

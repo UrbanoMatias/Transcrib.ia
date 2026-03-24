@@ -1,20 +1,34 @@
+"""
+Legacy standalone Gemini Service implementation.
+(Currently superseded by the generic llm_factory, Kept for retrocompatibility and explicit tests).
+"""
+
 from google import genai
+import logging
 from app.core.config import settings
 
+logger = logging.getLogger(__name__)
+
 class GeminiService:
+    """
+    Direct service for interacting with Google GenAI.
+    """
     def __init__(self):
         api_key = settings.GOOGLE_API_KEY
         if api_key:
-            print("Configuring Google GenAI Client...")
+            logger.info("Configuring Google GenAI Client...")
             self.client = genai.Client(api_key=api_key)
-            print("Gemini Client configured successfully.")
+            logger.info("Gemini Client configured successfully.")
         else:
-            print("WARNING: GOOGLE_API_KEY not found in .env")
+            logger.warning("GOOGLE_API_KEY not found in the environment configurations.")
             self.client = None
 
     def format_transcription(self, text: str) -> str:
+        """
+        Sends raw text to Gemini to apply proper spelling, grammar, and markdown formatting.
+        """
         if not self.client:
-            return "Error: No se encontró la API Key de Google en el archivo .env."
+            return "Error: Google API Key was not found in the configuration context."
 
         prompt = f"""
         Act as an expert transcription assistant. Your task is to take the following audio transcription and format it to be readable and highly professional.
@@ -38,21 +52,24 @@ class GeminiService:
         """
         
         try:
-            print("Sending text to Gemini (via google-genai)...")
+            logger.info("Sending text to Gemini inference endpoint (via google-genai)...")
             response = self.client.models.generate_content(
-                model="gemini-flash-latest", contents=prompt
+                model="gemini-flash-latest", 
+                contents=prompt
             )
-            print("Gemini response received successfully.")
+            logger.info("Gemini response received successfully.")
             return response.text
         except Exception as e:
-            print(f"ERROR in GeminiService: {str(e)}")
+            logger.error(f"Failed to process content with Gemini: {e}")
             return f"Error processing with Gemini: {str(e)}"
 
 # Dependency injection helper
 _instance = None
 
 def get_gemini_service() -> GeminiService:
+    """Dependency Provider"""
     global _instance
     if _instance is None:
         _instance = GeminiService()
     return _instance
+

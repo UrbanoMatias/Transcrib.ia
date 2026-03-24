@@ -26,3 +26,4 @@ for model_name in models_to_test:
         break
     except Exception as e:
         print(f"FALLO con {model_name}: {str(e)}")
+
